@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nazem Eylji — Aerospace Engineer</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0b1120;
+      --navy-mid: #111827;
+      --navy-light: #1e2d45;
+      --accent: #3b82f6;
+      --accent-glow: #60a5fa;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #1e2d45;
+      --card: #141f31;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent-glow);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent-glow); }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 100px 2rem 80px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    h1, h2 {
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+    h2 { font-size: 1.8rem; margin-bottom: 2rem; }
+
+    /* ── HERO ── */
+    #home {
+      padding-top: 140px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .hero-greeting {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-name { color: var(--text); }
+
+    .hero-title {
+      font-size: 1.1rem;
+      color: var(--accent-glow);
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+
+    .hero-bio {
+      margin-top: 1.5rem;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 560px;
+    }
+
+    .hero-bio p + p { margin-top: 0.8rem; }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-glow); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent-glow);
+      border: 1px solid var(--accent);
+    }
+    .btn-outline:hover { background: rgba(59,130,246,0.1); }
+
+    .hero-avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero-avatar-placeholder {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: var(--navy-light);
+      border: 3px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      flex-shrink: 0;
+    }
+
+    /* ── PROJECTS ── */
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .project-card + .project-card { margin-top: 1.5rem; }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .project-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-blue { background: rgba(59,130,246,0.15); color: var(--accent-glow); border: 1px solid rgba(59,130,246,0.3); }
+    .badge-green { background: rgba(34,197,94,0.12); color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.4rem;
+    }
+
+    .project-role {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--accent-glow);
+      font-weight: 500;
+    }
+
+    /* ── INVOLVEMENT ── */
+    .involvement-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .involvement-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+      transition: border-color 0.2s;
+    }
+
+    .involvement-card:hover { border-color: var(--accent); }
+
+    .inv-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .inv-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .inv-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* ── GOALS ── */
+    .goals-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .goal-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem 1.6rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.2rem;
+      align-items: start;
+      transition: border-color 0.2s;
+    }
+
+    .goal-item:hover { border-color: var(--accent); }
+
+    .goal-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(59,130,246,0.15);
+      border: 1px solid rgba(59,130,246,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .goal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .goal-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .contact-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      color: var(--text);
+    }
+
+    .contact-icon { font-size: 1.8rem; }
+
+    .contact-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .contact-value {
+      font-size: 0.9rem;
+      color: var(--accent-glow);
+    }
+
+    .contact-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 640px) {
+      #home {
+        grid-template-columns: 1fr;
+      }
+      .hero-avatar-placeholder { margin: 0 auto; }
+      .nav-links { gap: 1.2rem; }
+      .nav-links a { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#home">NE</a>
+    <ul class="nav-links">
+      <li><a href="#home">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#involvement">Involvement</a></li>
+      <li><a href="#goals">Goals</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO / ABOUT -->
+  <section id="home">
+    <div>
+      <p class="hero-greeting">Hi, I'm</p>
+      <h1 class="hero-name">Nazem Eylji</h1>
+      <p class="hero-title">BEng &nbsp;·&nbsp; MEng Candidate &nbsp;·&nbsp; Aerospace Engineering</p>
+      <div class="hero-bio">
+        <p>
+          An aspiring aerospace engineer with a deep passion for innovation in aviation and
+          space technology. I completed my undergraduate degree in Aerospace Engineering at
+          Toronto Metropolitan University and am currently pursuing my Master of Engineering
+          in the same field.
+        </p>
+        <p>
+          Outside of engineering, I enjoy reading, creative writing, and strength training —
+          pursuits that reinforce curiosity, discipline, and the drive to keep improving.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="Nazem_Eylji_s_Resume_V1.pdf" target="_blank">
+          &#8595; Resume
+        </a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/nazem-eylji-148555221/" target="_blank">
+          LinkedIn
+        </a>
+        <a class="btn btn-outline" href="#contact">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-avatar-placeholder" aria-hidden="true">&#128640;</div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">Work</p>
+    <h2>Projects</h2>
+
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-title">Project Aquila — IREC 2024–2025</span>
+        <span class="project-badge badge-blue">Active</span>
+      </div>
+      <p class="project-desc">
+        A two-stage rocket design targeting a 30,000 ft apogee — one of the most ambitious
+        vehicles in MetRocketry's 20+ year history, and only the second two-stage rocket the
+        team has ever developed. The first stage performed successfully; the second stage
+        failed to ignite during flight, yielding valuable data on staging mechanics, avionics
+        communication, and structural integrity. The team is actively developing improvements
+        for future iterations.
+      </p>
+      <p class="project-role">&#9654; Team Captain &nbsp;·&nbsp; MetRocketry, TMU</p>
+    </div>
+
+  </section>
+
+  <!-- APPLIED LEARNING & INVOLVEMENT -->
+  <section id="involvement">
+    <p class="section-label">Experience</p>
+    <h2>Applied Learning &amp; Involvement</h2>
+
+    <div class="involvement-grid">
+
+      <div class="involvement-card">
+        <div class="inv-icon">&#128640;</div>
+        <div class="inv-title">MetRocketry — Team Captain</div>
+        <p class="inv-desc">
+          Leading design, fabrication, and launch operations for TMU's rocketry team.
+          Directing a multi-disciplinary team across propulsion, avionics, and structures
+          subsystems.
+        </p>
+      </div>
+
+      <div class="involvement-card">
+        <div class="inv-icon">&#127979;</div>
+        <div class="inv-title">MEng Research — TMU</div>
+        <p class="inv-desc">
+          Graduate-level research in aerospace systems at Toronto Metropolitan University,
+          building on undergraduate foundations in flight mechanics, propulsion, and
+          structural analysis.
+        </p>
+      </div>
+
+      <div class="involvement-card">
+        <div class="inv-icon">&#128187;</div>
+        <div class="inv-title">MATLAB &amp; Python</div>
+        <p class="inv-desc">
+          Developing simulation tools in MATLAB for canard modeling and response analysis,
+          alongside Python-based machine learning applied to system optimization and
+          predictive control.
+        </p>
+      </div>
+
+      <div class="involvement-card">
+        <div class="inv-icon">&#127757;</div>
+        <div class="inv-title">Unreal Engine Simulations</div>
+        <p class="inv-desc">
+          Exploring Unreal Engine to produce immersive visual simulations driven by MATLAB
+          data output, supporting engineering reviews and stakeholder communication.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FUTURE GOALS -->
+  <section id="goals">
+    <p class="section-label">Looking Ahead</p>
+    <h2>Future Goals</h2>
+
+    <div class="goals-list">
+
+      <div class="goal-item">
+        <div class="goal-num">1</div>
+        <div>
+          <div class="goal-title">Mechanical Rocket &amp; Canard Integration</div>
+          <p class="goal-desc">
+            Spearheading the development of a fully mechanical rocket at MetRocketry, with a
+            focus on design quality and the integration of stabilized, controlled canards for
+            active flight control.
+          </p>
+        </div>
+      </div>
+
+      <div class="goal-item">
+        <div class="goal-num">2</div>
+        <div>
+          <div class="goal-title">MATLAB &amp; Machine Learning Development</div>
+          <p class="goal-desc">
+            Advancing MATLAB simulation proficiency — particularly for canard modeling and
+            response analysis — while building on prior Python-based machine learning experience
+            for system optimization and predictive control applications.
+          </p>
+        </div>
+      </div>
+
+      <div class="goal-item">
+        <div class="goal-num">3</div>
+        <div>
+          <div class="goal-title">Visual Simulation with Unreal Engine</div>
+          <p class="goal-desc">
+            Integrating MATLAB data outputs with Unreal Engine to create immersive engineering
+            visualizations that communicate complex aerospace systems to technical and
+            non-technical audiences alike.
+          </p>
+        </div>
+      </div>
+
+      <div class="goal-item">
+        <div class="goal-num">4</div>
+        <div>
+          <div class="goal-title">Summer Project — RC Plane</div>
+          <p class="goal-desc">
+            Designing and building a remote-controlled aircraft as a personal project to gain
+            hands-on experience in aerodynamics, electronics, and Arduino-based control systems
+            beyond the scope of MetRocketry.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Say Hello</p>
+    <h2>Contact</h2>
+
+    <div class="contact-grid">
+
+      <a class="contact-card" href="mailto:mhdnazemeylji@gmail.com">
+        <span class="contact-icon">&#9993;</span>
+        <span class="contact-label">Email</span>
+        <span class="contact-value">mhdnazemeylji@gmail.com</span>
+      </a>
+
+      <a class="contact-card" href="tel:+12899529030">
+        <span class="contact-icon">&#128222;</span>
+        <span class="contact-label">Phone</span>
+        <span class="contact-value">+1 (289) 952-9030</span>
+        <span class="contact-note">Mon–Fri, 8 AM – 5 PM</span>
+      </a>
+
+      <a class="contact-card" href="https://www.linkedin.com/in/nazem-eylji-148555221/" target="_blank">
+        <span class="contact-icon">&#128101;</span>
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value">nazem-eylji</span>
+      </a>
+
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Nazem Eylji &nbsp;·&nbsp; Aerospace Engineering, Toronto Metropolitan University
+  </footer>
+
+</body>
+</html>
